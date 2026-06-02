@@ -10,25 +10,25 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/Syedathar23/jenkins'
+                git url: 'https://github.com/Syedathar23/jenkins.git'
             }
         }
 
         stage('Compile') {
             steps {
-                sh 'mvn compile'
+                bat 'mvn compile'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                sh 'mvn package'
+                bat 'mvn package'
             }
         }
     }
